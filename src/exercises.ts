@@ -1,5 +1,6 @@
-// @ts-nocheck
-const exercises=[
+export type Exercise = [string,string,string,string,string,string,string,string?,string[]?,string?];
+declare global { interface Window { extraExercises?: Exercise[]; finalChallenges?: Exercise[] } }
+const exercises: Exercise[]=[
 ['Somme des nombres','Bases','Écris total(n) qui additionne les entiers de 1 à n.','def total(n):\n    pass','assert total(5)==15\nassert total(0)==0','Utilise range et sum.','def total(n):\n    return sum(range(1,n+1))'],
 ['Doublons','Listes','Écris unique(xs) qui retire les doublons en conservant l’ordre.','def unique(xs):\n    pass','assert unique([2,1,2,3])==[2,1,3]','Un dictionnaire conserve l’ordre des clés.','def unique(xs):\n    return list(dict.fromkeys(xs))'],
 ['Fréquences','Dictionnaires','Compte les occurrences des mots dans une chaîne.','def counts(s):\n    pass','assert counts("a b a")=={"a":2,"b":1}','Utilise split et dict.get.','def counts(s):\n    d={}\n    for w in s.split():\n        d[w]=d.get(w,0)+1\n    return d'],
