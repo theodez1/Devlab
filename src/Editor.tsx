@@ -1,4 +1,11 @@
-// @ts-nocheck
-import React from 'react';
-const h=React.createElement;
-export function Editor({value,onChange,diagnostic}){const host=React.useRef(null),ed=React.useRef(null),cb=React.useRef(onChange),latest=React.useRef(value);cb.current=onChange;latest.current=value;const [ready,R]=React.useState(false);React.useEffect(()=>{let alive=true;if(!window.require)return;window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});window.require(['vs/editor/editor.main'],()=>{if(!alive)return;ed.current=monaco.editor.create(host.current,{value:latest.current,language:'python',theme:'vs-dark',automaticLayout:true,minimap:{enabled:false},fontSize:14,tabSize:4,scrollBeyondLastLine:false,padding:{top:16,bottom:16}});ed.current.onDidChangeModelContent(()=>{const v=ed.current.getValue();if(v!==latest.current)cb.current(v)});R(true)});return()=>{alive=false;ed.current?.dispose();ed.current=null}},[]);React.useEffect(()=>{if(ed.current&&ed.current.getValue()!==value)ed.current.setValue(value)},[value]);React.useEffect(()=>{if(!ready||!ed.current)return;const model=ed.current.getModel();const line=diagnostic?.line;if(line&&line<=model.getLineCount()){monaco.editor.setModelMarkers(model,'python',[{startLineNumber:line,endLineNumber:line,startColumn:1,endColumn:model.getLineMaxColumn(line),message:diagnostic.type+': '+diagnostic.message,severity:monaco.MarkerSeverity.Error}]);ed.current.revealLineInCenter(line)}else monaco.editor.setModelMarkers(model,'python',[])},[ready,diagnostic,value]);return h(React.Fragment,null,h('div',{ref:host,className:'editor',style:{display:ready?'block':'none'}}),!ready&&h('textarea',{value,onChange:e=>onChange(e.target.value),spellCheck:false}))}
+import {useEffect,useRef,useState} from 'react';
+import MonacoEditor from '@monaco-editor/react';
+import type {editor} from 'monaco-editor';
+import type {Diagnostic} from './types';
+export function Editor({value,onChange,diagnostic}:{value:string;onChange:(value:string)=>void;diagnostic:Diagnostic|null}){
+const instance=useRef<editor.IStandaloneCodeEditor|null>(null);
+const [ready,setReady]=useState(false);
+const api=useRef<typeof import('monaco-editor')|null>(null);
+useEffect(()=>{const model=instance.current?.getModel();if(!model||!api.current)return;const line=diagnostic?.line;api.current.editor.setModelMarkers(model,'python',line&&line<=model.getLineCount()?[{startLineNumber:line,endLineNumber:line,startColumn:1,endColumn:model.getLineMaxColumn(line),message:diagnostic.type+': '+diagnostic.message,severity:api.current.MarkerSeverity.Error}]:[]);},[diagnostic,ready]);
+return <div className="editor"><MonacoEditor height="100%" language="python" theme="vs-dark" value={value} onChange={v=>onChange(v??'')} onMount={(ed,monaco)=>{instance.current=ed;api.current=monaco;setReady(true)}} options={{automaticLayout:true,minimap:{enabled:false},fontSize:14,tabSize:4,scrollBeyondLastLine:false,padding:{top:16,bottom:16}}}/></div>;
+}
