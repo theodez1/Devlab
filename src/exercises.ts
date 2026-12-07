@@ -1,5 +1,6 @@
 export type Exercise = [string,string,string,string,string,string,string,string?,string[]?,string?];
-declare global { interface Window { extraExercises?: Exercise[]; finalChallenges?: Exercise[] } }
+import {extraExercises} from './data/extraExercises';
+import {finalChallenges} from './data/finalChallenges';
 const exercises: Exercise[]=[
 ['Somme des nombres','Bases','Écris total(n) qui additionne les entiers de 1 à n.','def total(n):\n    pass','assert total(5)==15\nassert total(0)==0','Utilise range et sum.','def total(n):\n    return sum(range(1,n+1))'],
 ['Doublons','Listes','Écris unique(xs) qui retire les doublons en conservant l’ordre.','def unique(xs):\n    pass','assert unique([2,1,2,3])==[2,1,3]','Un dictionnaire conserve l’ordre des clés.','def unique(xs):\n    return list(dict.fromkeys(xs))'],
@@ -10,7 +11,7 @@ const exercises: Exercise[]=[
 ['César','Cryptographie','Décale les lettres minuscules ASCII de k positions, conserve les autres caractères.','def caesar(s,k):\n    pass','assert caesar("xyz!",3)=="abc!"','Utilise ord, chr et modulo 26.','def caesar(s,k):\n    return "".join(chr((ord(c)-97+k)%26+97) if "a"<=c<="z" else c for c in s)'],
 ['Panier','Cas pratiques','Calcule le total des couples (prix, quantité).','def basket(items):\n    pass','assert basket([(5,2),(3,4)])==22','Utilise une expression génératrice.','def basket(items):\n    return sum(p*q for p,q in items)']
 ];
-exercises.push(...(window.extraExercises||[]));
-const trainingCount=exercises.length;exercises.push(...(window.finalChallenges||[]));
+exercises.push(...extraExercises);
+const trainingCount=exercises.length;exercises.push(...finalChallenges);
 
 export {exercises,trainingCount};
