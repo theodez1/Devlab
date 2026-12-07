@@ -16,12 +16,12 @@ export const concepts: readonly (readonly [string,string])[] = [
     "Un palindrome se lit de la même façon dans les deux sens, selon les règles de normalisation indiquées."
   ],
   [
-    "Base64",
-    "Base64 représente des octets sous forme de caractères imprimables. Ce n’est pas du chiffrement. UTF-8 transforme du texte en octets."
+    "Base64 : encodage de données",
+    "Objectif : comprendre comment représenter des données binaires sous forme de texte ASCII, par exemple pour les transmettre dans du JSON.\n\nBase64 transforme chaque groupe de 3 octets en 4 caractères. Le caractère = sert éventuellement au remplissage. Ce n’est ni du chiffrement ni du hachage : on peut retrouver les données originales.\n\nEn Python, str représente du texte et bytes représente des octets. 'chat'.encode('utf-8') donne b'chat'. À l’inverse, b'chat'.decode('utf-8') donne 'chat'.\n\nBibliothèque standard : import base64. La fonction base64.b64encode attend des bytes et retourne des bytes. base64.b64decode effectue l’opération inverse.\n\nExemple indépendant : base64.b64encode(b'ABC') donne b'QUJD'. Attention : b'QUJD' et 'QUJD' ne sont pas du même type.\n\nPour cet exercice, tu reçois une chaîne Unicode et dois retourner une chaîne ASCII encodée en Base64, sans préfixe b ni guillemets supplémentaires."
   ],
   [
-    "Fonction de hachage",
-    "SHA-256 produit une empreinte de 256 bits, représentée par 64 caractères hexadécimaux. Le hachage n’est pas réversible comme un chiffrement."
+    "SHA-256 : empreinte cryptographique",
+    "Objectif : calculer une empreinte permettant notamment de vérifier l’intégrité d’une donnée.\n\nSHA-256 transforme une suite d’octets de longueur quelconque en une empreinte de 256 bits (32 octets). En hexadécimal, chaque octet est représenté par deux caractères, soit 64 caractères au total. Le même contenu donne toujours la même empreinte. Une petite modification du contenu change généralement fortement l’empreinte.\n\nContrairement à Base64, SHA-256 n’est pas conçu pour retrouver le contenu original. Il ne chiffre pas les données et ne suffit pas à stocker des mots de passe de manière sûre.\n\nBibliothèque standard : import hashlib. hashlib.sha256 reçoit des bytes et retourne un objet de hachage. Sa méthode digest() retourne les 32 octets bruts ; hexdigest() retourne leur représentation hexadécimale sous forme de str.\n\nExemple indépendant : hashlib.sha256(b'').hexdigest() donne e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.\n\nPour cet exercice, le texte reçu doit être interprété en UTF-8. Le résultat attendu est une chaîne hexadécimale en minuscules, et non un objet de hachage ou des bytes."
   ],
   [
     "Chiffrement de César",
