@@ -1,3 +1,4 @@
+import {additionalTests} from './data/additionalTests';
 export type Exercise = [string,string,string,string,string,string,string,string?,string[]?,string?];
 import {extraExercises} from './data/extraExercises';
 import {finalChallenges} from './data/finalChallenges';
@@ -14,4 +15,5 @@ const exercises: Exercise[]=[
 exercises.push(...extraExercises);
 const trainingCount=exercises.length;exercises.push(...finalChallenges);
 
+exercises.forEach((exercise, index) => { if (additionalTests[index]) exercise[4] += '\n' + additionalTests[index]; });
 export {exercises,trainingCount};
