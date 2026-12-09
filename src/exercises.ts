@@ -12,6 +12,17 @@ const exercises: Exercise[]=[
 ['César','Cryptographie','Décale les lettres minuscules ASCII de k positions, conserve les autres caractères.','def caesar(s,k):\n    pass','assert caesar("xyz!",3)=="abc!"','Utilise ord, chr et modulo 26.','def caesar(s,k):\n    return "".join(chr((ord(c)-97+k)%26+97) if "a"<=c<="z" else c for c in s)'],
 ['Panier','Cas pratiques','Calcule le total des couples (prix, quantité).','def basket(items):\n    pass','assert basket([(5,2),(3,4)])==22','Utilise une expression génératrice.','def basket(items):\n    return sum(p*q for p,q in items)']
 ];
+const beginnerSolutions = [
+  "def total(n):\n    result = 0\n    for number in range(1, n + 1):\n        result += number\n    return result",
+  "def unique(xs):\n    seen = set()\n    result = []\n    for value in xs:\n        if value not in seen:\n            seen.add(value)\n            result.append(value)\n    return result",
+  "def counts(s):\n    frequencies = {}\n    for word in s.split():\n        frequencies[word] = frequencies.get(word, 0) + 1\n    return frequencies",
+  "def palindrome(s):\n    normalized = s.lower().replace(' ', '')\n    reversed_text = normalized[::-1]\n    return normalized == reversed_text",
+  "import base64\n\n\ndef encode(s):\n    text_bytes = s.encode('utf-8')\n    encoded_bytes = base64.b64encode(text_bytes)\n    return encoded_bytes.decode('ascii')",
+  "import hashlib\n\n\ndef digest(s):\n    text_bytes = s.encode('utf-8')\n    hash_object = hashlib.sha256(text_bytes)\n    return hash_object.hexdigest()",
+  "def caesar(s, k):\n    result = []\n    for character in s:\n        if 'a' <= character <= 'z':\n            position = ord(character) - ord('a')\n            shifted = (position + k) % 26\n            character = chr(ord('a') + shifted)\n        result.append(character)\n    return ''.join(result)",
+  "def basket(items):\n    total = 0\n    for price, quantity in items:\n        total += price * quantity\n    return total"
+];
+beginnerSolutions.forEach((solution, index) => { exercises[index][6] = solution; });
 exercises.push(...extraExercises);
 const trainingCount=exercises.length;exercises.push(...finalChallenges);
 
