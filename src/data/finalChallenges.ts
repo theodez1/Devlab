@@ -127,7 +127,7 @@ export const finalChallenges: Exercise[] = [
     "def discount(price,rate):\n    pass",
     "assert discount(100,20)==80\nassert discount(50,0)==50",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def discount(price,rate):\n    if not 0<=rate<=100: raise ValueError('rate')\n    return price*(1-rate/100)",
+    "def discount(price,rate):\n    if not 0<=rate<=100:\n        raise ValueError('rate')\n    return price*(1-rate/100)",
     "Débutant"
   ],
   [
@@ -157,7 +157,7 @@ export const finalChallenges: Exercise[] = [
     "def group(rows):\n    pass",
     "assert group([('a',1),('b',2),('a',3)])=={'a':[1,3],'b':[2]}",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def group(rows):\n    out={}\n    for k,v in rows: out.setdefault(k,[]).append(v)\n    return out",
+    "def group(rows):\n    out={}\n    for k,v in rows:\n        out.setdefault(k,[]).append(v)\n    return out",
     "Intermédiaire"
   ],
   [
@@ -247,7 +247,7 @@ export const finalChallenges: Exercise[] = [
     "def flatten(xs):\n    pass",
     "assert flatten([1,[2,[3]],[]])==[1,2,3]",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def flatten(xs):\n    out=[]\n    for x in xs: out.extend(flatten(x) if isinstance(x,list) else [x])\n    return out",
+    "def flatten(xs):\n    out=[]\n    for x in xs:\n        out.extend(flatten(x) if isinstance(x,list) else [x])\n    return out",
     "Intermédiaire"
   ],
   [
@@ -267,7 +267,7 @@ export const finalChallenges: Exercise[] = [
     "def route_cost(route,edges):\n    pass",
     "assert route_cost(['a','b','c'],{('a','b'):2,('b','c'):3})==5\nassert route_cost(['a','z'],{}) is None",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def route_cost(route,edges):\n    try: return sum(edges[a,b] for a,b in zip(route,route[1:]))\n    except KeyError: return None",
+    "def route_cost(route,edges):\n    try:\n        return sum(edges[a,b] for a,b in zip(route,route[1:]))\n    except KeyError:\n        return None",
     "Intermédiaire"
   ],
   [
@@ -307,7 +307,7 @@ export const finalChallenges: Exercise[] = [
     "def duration(start,end):\n    pass",
     "assert duration('23:50','00:10')==20\nassert duration('12:00','13:30')==90",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def duration(start,end):\n    def minutes(s):\n        h,m=map(int,s.split(':'));return h*60+m\n    return (minutes(end)-minutes(start))%1440",
+    "def duration(start,end):\n    def minutes(s):\n        h,m=map(int,s.split(':'))\n        return h*60+m\n    return (minutes(end)-minutes(start))%1440",
     "Intermédiaire"
   ],
   [
@@ -337,7 +337,7 @@ export const finalChallenges: Exercise[] = [
     "def transfer(accounts,src,dst,amount):\n    pass",
     "assert transfer({'a':10,'b':0},'a','b',3)=={'a':7,'b':3}",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def transfer(accounts,src,dst,amount):\n    if amount<=0 or accounts[src]<amount: raise ValueError('amount')\n    out=accounts.copy();out[src]-=amount;out[dst]+=amount;return out",
+    "def transfer(accounts,src,dst,amount):\n    if amount<=0 or accounts[src]<amount:\n        raise ValueError('amount')\n    out=accounts.copy()\n    out[src]-=amount\n    out[dst]+=amount\n    return out",
     "Intermédiaire"
   ],
   [
@@ -357,7 +357,7 @@ export const finalChallenges: Exercise[] = [
     "def order(graph):\n    pass",
     "assert order({'app':['lib'],'lib':[]})==['lib','app']",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def order(graph):\n    done=set();active=set();out=[]\n    def visit(n):\n        if n in active: raise ValueError('cycle')\n        if n in done:return\n        active.add(n)\n        for d in graph.get(n,[]):visit(d)\n        active.remove(n);done.add(n);out.append(n)\n    for n in graph:visit(n)\n    return out",
+    "def order(graph):\n    done=set()\n    active=set()\n    out=[]\n    def visit(n):\n        if n in active:\n            raise ValueError('cycle')\n        if n in done:\n            return\n        active.add(n)\n        for d in graph.get(n,[]):\n            visit(d)\n        active.remove(n)\n        done.add(n)\n        out.append(n)\n    for n in graph:\n        visit(n)\n    return out",
     "Avancé"
   ],
   [
@@ -377,7 +377,7 @@ export const finalChallenges: Exercise[] = [
     "def cache_access(requests,capacity):\n    pass",
     "assert cache_access(['a','b','a','c'],2)==['a','c']",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def cache_access(requests,capacity):\n    out=[]\n    for x in requests:\n        if x in out:out.remove(x)\n        out.append(x)\n        if len(out)>capacity:out.pop(0)\n    return out",
+    "def cache_access(requests,capacity):\n    out=[]\n    for x in requests:\n        if x in out:\n            out.remove(x)\n        out.append(x)\n        if len(out)>capacity:\n            out.pop(0)\n    return out",
     "Avancé"
   ],
   [
@@ -387,7 +387,7 @@ export const finalChallenges: Exercise[] = [
     "def alerts(values,threshold):\n    pass",
     "assert alerts([0,5,6,0,7],4)==[(1,2),(4,4)]",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def alerts(values,threshold):\n    out=[]\n    for i,v in enumerate(values):\n        if v>threshold:\n            if out and out[-1][1]==i-1:out[-1]=(out[-1][0],i)\n            else:out.append((i,i))\n    return out",
+    "def alerts(values,threshold):\n    out=[]\n    for i,v in enumerate(values):\n        if v>threshold:\n            if out and out[-1][1]==i-1:\n                out[-1]=(out[-1][0],i)\n            else:\n                out.append((i,i))\n    return out",
     "Avancé"
   ],
   [
@@ -397,7 +397,7 @@ export const finalChallenges: Exercise[] = [
     "def reachable(graph,start):\n    pass",
     "assert reachable({'a':['b'],'b':['a','c']},'a')==['a','b','c']",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def reachable(graph,start):\n    seen=set();todo=[start]\n    while todo:\n        n=todo.pop()\n        if n not in seen:seen.add(n);todo.extend(graph.get(n,[]))\n    return sorted(seen)",
+    "def reachable(graph,start):\n    seen=set()\n    todo=[start]\n    while todo:\n        n=todo.pop()\n        if n not in seen:\n            seen.add(n)\n            todo.extend(graph.get(n,[]))\n    return sorted(seen)",
     "Avancé"
   ],
   [
@@ -427,7 +427,7 @@ export const finalChallenges: Exercise[] = [
     "def peak(xs,k):\n    pass",
     "assert peak([1,5,2,4],2)==7\nassert peak([],2) is None",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def peak(xs,k):\n    if not 1<=k<=len(xs):return None\n    cur=sum(xs[:k]);best=cur\n    for i in range(k,len(xs)):cur+=xs[i]-xs[i-k];best=max(best,cur)\n    return best",
+    "def peak(xs,k):\n    if not 1<=k<=len(xs):\n        return None\n    cur=sum(xs[:k])\n    best=cur\n    for i in range(k,len(xs)):\n        cur+=xs[i]-xs[i-k]\n        best=max(best,cur)\n    return best",
     "Avancé"
   ],
   [
@@ -447,7 +447,7 @@ export const finalChallenges: Exercise[] = [
     "def cost(graph,start,end):\n    pass",
     "assert cost({'a':[('b',5),('c',1)],'c':[('b',1)]},'a','b')==2\nassert cost({},'a','b') is None",
     "Relis les contraintes et essaie un exemple à la main.",
-    "def cost(graph,start,end):\n    import heapq\n    q=[(0,start)];seen=set()\n    while q:\n        d,n=heapq.heappop(q)\n        if n in seen:continue\n        if n==end:return d\n        seen.add(n)\n        for v,w in graph.get(n,[]):heapq.heappush(q,(d+w,v))\n    return None",
+    "def cost(graph,start,end):\n    import heapq\n    q=[(0,start)]\n    seen=set()\n    while q:\n        d,n=heapq.heappop(q)\n        if n in seen:\n            continue\n        if n==end:\n            return d\n        seen.add(n)\n        for v,w in graph.get(n,[]):\n            heapq.heappush(q,(d+w,v))\n    return None",
     "Avancé"
   ],
   [
