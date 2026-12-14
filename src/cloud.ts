@@ -6,7 +6,7 @@ const isProgress = (key: string) => key === 'devlab-progress' || key === 'devlab
 
 function clean(data: unknown): Snapshot {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
-    return Object.fromEntries(Object.entries(data).filter(([key, value]) => allowed(key) && typeof value === 'string').sort(([a],[b]) => a.localeCompare(b)));
+    return Object.fromEntries(Object.entries(data).filter((entry): entry is [string, string] => allowed(entry[0]) && typeof entry[1] === 'string').sort(([a],[b]) => a.localeCompare(b)));
 }
 function snapshot(): Snapshot {
     return clean(Object.fromEntries(Object.keys(localStorage).filter(allowed).map(key => [key, localStorage.getItem(key) ?? ''])));
@@ -24,7 +24,7 @@ function progressMap(value?: string): Snapshot {
     try {
         const data = JSON.parse(value || '{}');
         if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
-        return Object.fromEntries(Object.entries(data).filter(([key, state]) => /^\d+$/.test(key) && typeof state === 'string'));
+        return Object.fromEntries(Object.entries(data).filter((entry): entry is [string, string] => /^\d+$/.test(entry[0]) && typeof entry[1] === 'string'));
     } catch { return {}; }
 }
 function merge(local: Snapshot, remote: Snapshot, previous: Snapshot, preferLocal = false) {
